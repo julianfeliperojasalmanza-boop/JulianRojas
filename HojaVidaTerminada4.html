@@ -40,10 +40,24 @@
   .seccion-azul{background:var(--azul);color:var(--claro)}
 
   /* ===== Encabezado ===== */
+  /* Barra fija: acompaña al usuario mientras recorre la página */
+  .encabezado{position:sticky;top:0;z-index:100;background:rgba(235,235,237,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--linea)}
+  /* Evita que la barra tape el título al navegar con el menú */
+  html{scroll-padding-top:80px}
   .encabezado .contenedor{padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px}
   .marca{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;padding:10px 0}
   .menu{display:flex;flex-wrap:wrap;gap:0 4px}
   .menu a{padding:12px;font-size:1rem;font-weight:500;text-decoration:none}
+  /* En celular el menú va en una sola fila deslizable para que la barra fija ocupe poco espacio */
+  @media (max-width:640px){
+    html{scroll-padding-top:104px}
+    .encabezado .contenedor{gap:0}
+    .marca{padding:8px 0 0}
+    .menu{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .menu::-webkit-scrollbar{display:none}
+    .menu a{white-space:nowrap;padding:10px 12px}
+    .menu a:first-child{padding-left:0}
+  }
 
   /* ===== Portada ===== */
   .portada{display:flex;flex-wrap:wrap;align-items:center;gap:48px 56px;padding-block:clamp(32px,5vw,72px) clamp(56px,8vw,112px)}
@@ -61,10 +75,18 @@
   .foto-perfil strong{font-size:1.125rem}
   .foto-perfil small{font-size:.9375rem}
   .logo{flex:0 0 64px;width:64px;height:64px;object-fit:contain;border:2px dashed rgba(23,25,29,.5);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8125rem;text-align:center;line-height:1.2}
-  .captura{width:100%;max-width:100%;aspect-ratio:16/10;object-fit:cover;border:2px dashed rgba(23,25,29,.5);border-radius:6px;background:rgba(36,76,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+  /* Las capturas miden ~1907x990 px (casi 2:1). Se muestran en 2:1 y se alinean arriba para no cortar la barra de navegación. */
+  .captura{width:100%;max-width:100%;aspect-ratio:2/1;object-fit:cover;object-position:top center;border:2px dashed rgba(23,25,29,.5);border-radius:6px;background:rgba(36,76,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
   .captura strong{font-weight:600}
   .captura small{font-size:.9375rem}
   img.logo,img.captura,img.foto-perfil{border:0;padding:0;display:block}
+
+
+  /* ===== Video de presentación ===== */
+  .video-seccion{padding-block:0 clamp(48px,7vw,96px)}
+  .video-marco{max-width:960px;margin:0 auto}
+  .video-marco video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;background:var(--oscuro);border-radius:8px;box-shadow:0 12px 32px -16px rgba(23,25,29,.45)}
+  .video-marco video:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
 
   /* ===== Perfil ===== */
   .perfil-texto{flex:1 1 440px;min-width:0;max-width:34em;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.45}
@@ -82,12 +104,13 @@
 
   /* ===== Habilidades ===== */
   .habilidades{display:flex;flex-direction:column;gap:48px}
+  .habilidades .titulo-seccion{flex:none}
   .grupos{display:flex;flex-wrap:wrap;gap:40px 48px}
   .grupo{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px}
   .grupo h3{font-size:1.25rem;line-height:1.2}
   .grupo ul{display:flex;flex-direction:column;gap:4px;font-size:1.125rem}
-  .grupo .nota{margin-top:4px;font-size:1rem;color:rgba(235,235,237,.78)}
-  .idiomas{display:flex;flex-wrap:wrap;gap:24px 48px;padding-top:40px;border-top:1px solid var(--linea-oscura)}
+  .grupo .nota{margin-top:4px;font-size:1rem;opacity:.8}
+  .idiomas{display:flex;flex-wrap:wrap;gap:24px 48px;padding-top:40px;border-top:1px solid var(--linea)}
   .idiomas h3{flex:1 1 100%;font-size:1.5rem;line-height:1.2}
   .idioma{flex:1 1 240px;min-width:0}
   .idioma strong{display:block;font-size:1.125rem;font-weight:600}
@@ -97,10 +120,18 @@
   .proyectos-intro{display:flex;flex-wrap:wrap;gap:16px 64px;align-items:flex-end}
   .proyectos-intro p{flex:1 1 360px;min-width:0;max-width:32em}
   .proyectos-intro a{font-weight:600;overflow-wrap:anywhere}
-  .tarjetas{display:flex;flex-wrap:wrap;gap:40px 32px}
-  .proyecto{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
-  .proyecto h3{font-size:1.5rem;line-height:1.2}
-  .proyecto p{max-width:32em}
+  .tarjetas{display:flex;flex-wrap:wrap;gap:56px 40px}
+  .proyecto{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .proyecto img.captura{border-radius:8px;box-shadow:0 1px 0 var(--linea),0 12px 32px -16px rgba(23,25,29,.45)}
+  .proyecto h3{font-size:1.625rem;line-height:1.15;letter-spacing:-.01em;margin-top:6px}
+  .proyecto p{max-width:34em}
+  .etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .etiquetas li{font-size:.875rem;font-weight:600;line-height:1;padding:8px 12px;border-radius:999px;background:var(--oscuro);color:var(--claro)}
+  .etiquetas li.azul{background:var(--azul);color:var(--claro)}
+  /* Proyectos va sobre fondo oscuro */
+  .seccion-oscura .etiquetas li{background:var(--claro);color:var(--oscuro)}
+  .seccion-oscura .etiquetas li.azul{background:var(--azul);color:var(--claro)}
+  .seccion-oscura .proyecto img.captura{box-shadow:0 0 0 1px rgba(235,235,237,.2)}
 
   /* ===== Contacto ===== */
   .contacto{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-end}
@@ -118,9 +149,9 @@
       <a class="marca" href="#inicio">Julián Rojas</a>
       <nav class="menu">
         <a href="#perfil">Perfil</a>
-        <a href="#educacion">Educación</a>
         <a href="#habilidades">Habilidades</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#educacion">Educación</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -138,9 +169,19 @@
             <a class="boton" href="https://github.com/julianfeliperojasalmanza-boop">Ver GitHub</a>
           </div>
         </div>
-        <!-- Espacio para foto de perfil (4:5) -->
-        <img class="foto-perfil" src = "Imagenes/FotoPerfil.jpeg" alt = "Foto perfil">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EBEBED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+        <!-- Foto de perfil (4:5) -->
+        <img class="foto-perfil" src="Imagenes/FotoPerfil.jpeg" alt="Retrato de Julián Rojas">
+      </div>
+    </section>
+
+    <!-- Video de presentación -->
+    <section id="presentacion">
+      <div class="contenedor video-seccion">
+        <div class="video-marco">
+          <video controls preload="metadata" playsinline poster="Imagenes/Portada.png" aria-label="Video de presentación de Julián Rojas">
+            <source src="Imagenes/presentacion.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video. <a href="Imagenes/presentacion.mp4">Descárgalo aquí</a>.
+          </video>
         </div>
       </div>
     </section>
@@ -153,59 +194,8 @@
       </div>
     </section>
 
-    <!-- Educación -->
-    <section id="educacion">
-      <div class="contenedor fila">
-        <h2 class="titulo-seccion">Educación</h2>
-        <div class="columna">
-
-          <div>
-            <div class="item">
-              <div class="anio">2024</div>
-              <!-- Espacio para logo (64x64) -->
-              <img class = "logo" src = "Logos/Javeriana.svg.webp" alt = "logo">
-              <div class="item-texto">
-                <h3>Pontificia Universidad Javeriana</h3>
-                <p class="detalle">Pregrado en Ingeniería de Sistemas, 6.º semestre en curso.</p>
-                <p class="lugar">Bogotá, Colombia</p>
-              </div>
-            </div>
-            <div class="item">
-              <div class="anio">2023</div>
-              <!-- Espacio para logo (64x64) -->
-              <img class = "logo" src = "Logos/ColombusAmerican.jpeg" alt = "logo">
-              <div class="item-texto">
-                <h3>Columbus American School</h3>
-                <p class="detalle">Bachiller Académico, graduado en 2023.</p>
-                <p class="lugar">Neiva, Huila</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="subtitulo-bloque">Certificaciones y cursos complementarios</h3>
-            <div class="item compacto">
-              <div class="anio">2024</div>
-              <div class="item-texto">
-                <p><strong>Platzi</strong></p>
-                <p>Ruta de Pensamiento Lógico: Algoritmos y Diagramas de Flujo; Manejo de Datos, Estructuras y Funciones; Lenguajes de Programación.</p>
-              </div>
-            </div>
-            <div class="item compacto">
-              <div class="anio">2024</div>
-              <div class="item-texto">
-                <p><strong>Platzi</strong></p>
-                <p>Curso de Técnicas de Influencia y Persuasión.</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- Habilidades e idiomas -->
-    <section id="habilidades" class="seccion-oscura">
+    <section id="habilidades">
       <div class="contenedor habilidades">
         <h2 class="titulo-seccion">Habilidades</h2>
 
@@ -238,7 +228,7 @@
     </section>
 
     <!-- Proyectos -->
-    <section id="proyectos">
+    <section id="proyectos" class="seccion-oscura">
       <div class="contenedor proyectos">
         <div class="proyectos-intro">
           <h2 class="titulo-seccion">Proyectos</h2>
@@ -247,48 +237,83 @@
         <div class="tarjetas">
 
           <article class="proyecto">
-            <!-- Espacio para captura (16:10). Reemplaza por: <img class="captura" src="proyecto1.jpg" alt="Descripción"> -->
-            <img class = "captura" src = "Imagenes/Fidgzora.png" alt = "Descripción" >
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
-              <strong>Captura del proyecto</strong>
-              <small>Horizontal, proporción 16:10</small>
-            </div>
-            <h3>[Nombre del proyecto]</h3>
-            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+            <img class="captura" src="Imagenes/Fidgzora.png" alt="Página de inicio de Frizora con el título Bienvenido a Frizora y el robot mascota">
+            <h3>Frizora</h3>
+            <p>Aplicación web que controla las fechas de vencimiento de los alimentos de la nevera. Organiza lo que tienes, te avisa antes de que algo se dañe y ayuda a reducir el desperdicio en casa.</p>
+            <ul class="etiquetas"><li class="azul">Proyecto personal</li><li>Google Stitch</li></ul>
           </article>
 
           <article class="proyecto">
-            <!-- Espacio para captura (16:10) -->
-            <img class="captura" src="Imagenes/AjedrezBogota.png" alt = "Descripción">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
-              <strong>Captura del proyecto</strong>
-              <small>Horizontal, proporción 16:10</small>
-            </div>
-            <h3>[Nombre del proyecto]</h3>
-            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+            <img class="captura" src="Imagenes/SimuladorBulkhead.png" alt="Simulador 3D del patrón Bulkhead con los compartimentos Pagos, Inventario y Notificaciones">
+            <h3>Simulador Bulkhead</h3>
+            <p>Simulador 3D e interactivo del patrón de resiliencia Bulkhead para sistemas distribuidos. Permite activar o desactivar los compartimentos, provocar una falla o una ráfaga de tráfico y ver cómo se aísla el daño. Incluye vistas isométrica, superior y frontal.</p>
+            <ul class="etiquetas"><li class="azul">Arquitectura de software</li><li>Claude</li></ul>
           </article>
 
           <article class="proyecto">
-            <!-- Espacio para captura (16:10) -->
-            <img class="captura" src="Imagenes/AjedrezActualizada.png" alt = "Descripción">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
-              <strong>Captura del proyecto</strong>
-              <small>Horizontal, proporción 16:10</small>
-            </div>
-            <h3>[Nombre del proyecto]</h3>
-            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+            <img class="captura" src="Imagenes/AjedrezBogota.png" alt="Portal Ajedrez Bogotá con la lista de próximos torneos y filtros de búsqueda">
+            <h3>Ajedrez Bogotá</h3>
+            <p>Mi primer proyecto: un portal de torneos presenciales de ajedrez en Bogotá. Cada torneo muestra sede, fecha, modalidad, costo y cupos, con búsqueda, filtros e inscripción directa. Incluye modo oscuro.</p>
+            <ul class="etiquetas"><li class="azul">Proyecto personal</li><li>Firebase Studio</li></ul>
           </article>
 
           <article class="proyecto">
-            <!-- Espacio para captura (16:10) -->
-            <img class="captura" src="Imagenes/SimuladorBulkhead.png" alt = "Descripción">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
-              <strong>Captura del proyecto</strong>
-              <small>Horizontal, proporción 16:10</small>
-            </div>
-            <h3>[Nombre del proyecto]</h3>
-            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+            <img class="captura" src="Imagenes/AjedrezActualizada.png" alt="Pantalla de inicio de sesión de la segunda versión de Ajedrez Bogotá, con caballos de ajedrez en blanco y negro">
+            <h3>Ajedrez Bogotá, segunda versión</h3>
+            <p>Rediseño completo del portal con una identidad visual más sólida: inicio de sesión de dos paneles, estética oscura y una experiencia más cuidada para quienes compiten en los torneos.</p>
+            <ul class="etiquetas"><li class="azul">Rediseño</li><li>Google AI Studio</li></ul>
           </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Educación -->
+    <section id="educacion">
+      <div class="contenedor fila">
+        <h2 class="titulo-seccion">Educación</h2>
+        <div class="columna">
+
+          <div>
+            <div class="item">
+              <div class="anio">2024</div>
+              <!-- Espacio para logo (64x64) -->
+              <img class="logo" src="Logos/Javeriana.svg.webp" alt="Logo de la Pontificia Universidad Javeriana">
+              <div class="item-texto">
+                <h3>Pontificia Universidad Javeriana</h3>
+                <p class="detalle">Pregrado en Ingeniería de Sistemas, 6.º semestre en curso.</p>
+                <p class="lugar">Bogotá, Colombia</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="anio">2023</div>
+              <!-- Espacio para logo (64x64) -->
+              <img class="logo" src="Logos/ColombusAmerican.jpeg" alt="Logo del Columbus American School">
+              <div class="item-texto">
+                <h3>Columbus American School</h3>
+                <p class="detalle">Bachiller Académico, graduado en 2023.</p>
+                <p class="lugar">Neiva, Huila</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subtitulo-bloque">Certificaciones y cursos complementarios</h3>
+            <div class="item compacto">
+              <div class="anio">2024</div>
+              <div class="item-texto">
+                <p><strong>Platzi</strong></p>
+                <p>Ruta de Pensamiento Lógico: Algoritmos y Diagramas de Flujo; Manejo de Datos, Estructuras y Funciones; Lenguajes de Programación.</p>
+              </div>
+            </div>
+            <div class="item compacto">
+              <div class="anio">2024</div>
+              <div class="item-texto">
+                <p><strong>Platzi</strong></p>
+                <p>Curso de Técnicas de Influencia y Persuasión.</p>
+              </div>
+            </div>
+          </div>
 
         </div>
       </div>
