@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julián Rojas, hoja de vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  /* ===== Paleta ===== */
+  :root{
+    --claro:#EBEBED;
+    --oscuro:#17191D;
+    --azul:#244CFF;
+    --linea:rgba(23,25,29,.25);
+    --linea-oscura:rgba(235,235,237,.25);
+    --display:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;
+    --texto:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    --gutter:clamp(20px,4vw,48px);
+  }
+
+  /* ===== Base ===== */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--claro);color:var(--oscuro);font-family:var(--texto);font-size:18px;line-height:1.55}
+  a{color:inherit}
+  a:hover{opacity:.78}
+  a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:800;margin:0}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* ===== Estructura ===== */
+  .contenedor{max-width:1160px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--gutter)}
+  .fila{display:flex;flex-wrap:wrap;gap:24px 64px}
+  .titulo-seccion{flex:0 1 240px;min-width:0;font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.02em}
+  .seccion-oscura{background:var(--oscuro);color:var(--claro)}
+  .seccion-azul{background:var(--azul);color:var(--claro)}
+
+  /* ===== Encabezado ===== */
+  .encabezado .contenedor{padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px}
+  .marca{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;padding:10px 0}
+  .menu{display:flex;flex-wrap:wrap;gap:0 4px}
+  .menu a{padding:12px;font-size:1rem;font-weight:500;text-decoration:none}
+
+  /* ===== Portada ===== */
+  .portada{display:flex;flex-wrap:wrap;align-items:center;gap:48px 56px;padding-block:clamp(32px,5vw,72px) clamp(56px,8vw,112px)}
+  .portada-texto{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px}
+  .portada h1{font-size:clamp(2.5rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-.03em}
+  .portada .subtitulo{font-size:clamp(1.25rem,2.2vw,1.625rem);line-height:1.4;font-weight:600;max-width:30em}
+  .botones{display:flex;flex-wrap:wrap;gap:12px}
+  .boton{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid var(--oscuro);border-radius:6px;font-weight:600;font-size:1rem;text-decoration:none}
+  .boton-lleno{background:var(--oscuro);color:var(--claro)}
+  .boton:focus-visible{outline-color:var(--azul)}
+
+  /* ===== Espacios para imágenes ===== */
+  /* Para poner tu foto: cambia el <div class="foto-perfil"> por <img src="foto.jpg" alt="Julián Rojas" class="foto-perfil"> */
+  .foto-perfil{flex:0 1 360px;min-width:0;width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;background:var(--azul);color:var(--claro);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+  .foto-perfil strong{font-size:1.125rem}
+  .foto-perfil small{font-size:.9375rem}
+  .logo{flex:0 0 64px;width:64px;height:64px;object-fit:contain;border:2px dashed rgba(23,25,29,.5);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8125rem;text-align:center;line-height:1.2}
+  .captura{width:100%;max-width:100%;aspect-ratio:16/10;object-fit:cover;border:2px dashed rgba(23,25,29,.5);border-radius:6px;background:rgba(36,76,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+  .captura strong{font-weight:600}
+  .captura small{font-size:.9375rem}
+  img.logo,img.captura,img.foto-perfil{border:0;padding:0;display:block}
+
+  /* ===== Perfil ===== */
+  .perfil-texto{flex:1 1 440px;min-width:0;max-width:34em;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.45}
+
+  /* ===== Educación ===== */
+  .columna{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:48px}
+  .item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 24px;padding:24px 0;border-top:1px solid var(--linea)}
+  .item.compacto{gap:8px 24px;padding:20px 0}
+  .anio{flex:0 0 96px;font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.2;color:var(--azul)}
+  .item-texto{flex:1 1 260px;min-width:0}
+  .item h3{font-size:1.5rem;line-height:1.2}
+  .item .detalle{margin-top:4px}
+  .item .lugar{font-size:1rem;opacity:.8}
+  .subtitulo-bloque{font-size:1.25rem;line-height:1.2;margin-bottom:16px}
+
+  /* ===== Habilidades ===== */
+  .habilidades{display:flex;flex-direction:column;gap:48px}
+  .grupos{display:flex;flex-wrap:wrap;gap:40px 48px}
+  .grupo{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .grupo h3{font-size:1.25rem;line-height:1.2}
+  .grupo ul{display:flex;flex-direction:column;gap:4px;font-size:1.125rem}
+  .grupo .nota{margin-top:4px;font-size:1rem;color:rgba(235,235,237,.78)}
+  .idiomas{display:flex;flex-wrap:wrap;gap:24px 48px;padding-top:40px;border-top:1px solid var(--linea-oscura)}
+  .idiomas h3{flex:1 1 100%;font-size:1.5rem;line-height:1.2}
+  .idioma{flex:1 1 240px;min-width:0}
+  .idioma strong{display:block;font-size:1.125rem;font-weight:600}
+
+  /* ===== Proyectos ===== */
+  .proyectos{display:flex;flex-direction:column;gap:40px}
+  .proyectos-intro{display:flex;flex-wrap:wrap;gap:16px 64px;align-items:flex-end}
+  .proyectos-intro p{flex:1 1 360px;min-width:0;max-width:32em}
+  .proyectos-intro a{font-weight:600;overflow-wrap:anywhere}
+  .tarjetas{display:flex;flex-wrap:wrap;gap:40px 32px}
+  .proyecto{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  .proyecto h3{font-size:1.5rem;line-height:1.2}
+  .proyecto p{max-width:32em}
+
+  /* ===== Contacto ===== */
+  .contacto{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-end}
+  .contacto h2{flex:1 1 320px;min-width:0;font-size:clamp(2.5rem,7vw,5rem);line-height:.98;letter-spacing:-.03em}
+  .datos{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
+  .datos small{display:block;font-size:1rem}
+  .datos .valor{font-size:1.25rem;font-weight:600;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="#inicio">Julián Rojas</a>
+      <nav class="menu">
+        <a href="#perfil">Perfil</a>
+        <a href="#educacion">Educación</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section id="inicio">
+      <div class="contenedor portada">
+        <div class="portada-texto">
+          <h1>Julián Felipe<br>Rojas Almanza</h1>
+          <p class="subtitulo">Estudiante de Ingeniería de Sistemas. Desarrollo sitios web y productos SaaS.</p>
+          <div class="botones">
+            <a class="boton boton-lleno" href="mailto:julian.felipe.rojas.almanza@gmail.com">Escríbeme</a>
+            <a class="boton" href="https://github.com/julianfeliperojasalmanza-boop">Ver GitHub</a>
+          </div>
+        </div>
+        <!-- Espacio para foto de perfil (4:5) -->
+        <img class="foto-perfil" src = "Imagenes/FotoPerfil.jpeg" alt = "Foto perfil">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EBEBED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perfil -->
+    <section id="perfil" class="seccion-oscura">
+      <div class="contenedor fila">
+        <h2 class="titulo-seccion">Perfil</h2>
+        <p class="perfil-texto">Estudiante de sexto semestre de Ingeniería de Sistemas, enfocado en el desarrollo de sitios web y productos SaaS. Integro flujos de trabajo asistidos por inteligencia artificial para acelerar el prototipado, optimizar los tiempos de entrega y construir soluciones funcionales, sin bajar el nivel de calidad ni la estructura del código.</p>
+      </div>
+    </section>
+
+    <!-- Educación -->
+    <section id="educacion">
+      <div class="contenedor fila">
+        <h2 class="titulo-seccion">Educación</h2>
+        <div class="columna">
+
+          <div>
+            <div class="item">
+              <div class="anio">2024</div>
+              <!-- Espacio para logo (64x64) -->
+              <img class = "logo" src = "Logos/Javeriana.svg.webp" alt = "logo">
+              <div class="item-texto">
+                <h3>Pontificia Universidad Javeriana</h3>
+                <p class="detalle">Pregrado en Ingeniería de Sistemas, 6.º semestre en curso.</p>
+                <p class="lugar">Bogotá, Colombia</p>
+              </div>
+            </div>
+            <div class="item">
+              <div class="anio">2023</div>
+              <!-- Espacio para logo (64x64) -->
+              <img class = "logo" src = "Logos/ColombusAmerican.jpeg" alt = "logo">
+              <div class="item-texto">
+                <h3>Columbus American School</h3>
+                <p class="detalle">Bachiller Académico, graduado en 2023.</p>
+                <p class="lugar">Neiva, Huila</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subtitulo-bloque">Certificaciones y cursos complementarios</h3>
+            <div class="item compacto">
+              <div class="anio">2024</div>
+              <div class="item-texto">
+                <p><strong>Platzi</strong></p>
+                <p>Ruta de Pensamiento Lógico: Algoritmos y Diagramas de Flujo; Manejo de Datos, Estructuras y Funciones; Lenguajes de Programación.</p>
+              </div>
+            </div>
+            <div class="item compacto">
+              <div class="anio">2024</div>
+              <div class="item-texto">
+                <p><strong>Platzi</strong></p>
+                <p>Curso de Técnicas de Influencia y Persuasión.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades e idiomas -->
+    <section id="habilidades" class="seccion-oscura">
+      <div class="contenedor habilidades">
+        <h2 class="titulo-seccion">Habilidades</h2>
+
+        <div class="grupos">
+          <div class="grupo">
+            <h3>Lenguajes de programación</h3>
+            <ul><li>C++</li><li>JavaScript</li><li>Java</li></ul>
+          </div>
+          <div class="grupo">
+            <h3>Desarrollo asistido por IA</h3>
+            <ul><li>Gemini</li><li>ChatGPT</li><li>Claude</li></ul>
+            <p class="nota">Uso modelos de lenguaje para analizar, depurar y acelerar el ciclo de desarrollo.</p>
+          </div>
+          <div class="grupo">
+            <h3>Entornos de desarrollo y prototipado UI</h3>
+            <ul><li>Cursor</li><li>Lovable</li><li>Google Antigravity</li><li>Google Stitch</li></ul>
+          </div>
+          <div class="grupo">
+            <h3>Documentación y control de versiones</h3>
+            <ul><li>Markdown</li><li>Git</li><li>GitHub</li></ul>
+          </div>
+        </div>
+
+        <div class="idiomas">
+          <h3>Idiomas</h3>
+          <div class="idioma"><strong>Español</strong>Nativo</div>
+          <div class="idioma"><strong>Inglés</strong>Nivel B2, certificado IELTS presentado en octubre de 2023.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos">
+      <div class="contenedor proyectos">
+        <div class="proyectos-intro">
+          <h2 class="titulo-seccion">Proyectos</h2>
+       
+        </div>
+        <div class="tarjetas">
+
+          <article class="proyecto">
+            <!-- Espacio para captura (16:10). Reemplaza por: <img class="captura" src="proyecto1.jpg" alt="Descripción"> -->
+            <img class = "captura" src = "Imagenes/Fidgzora.png" alt = "Descripción" >
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+              <strong>Captura del proyecto</strong>
+              <small>Horizontal, proporción 16:10</small>
+            </div>
+            <h3>[Nombre del proyecto]</h3>
+            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+          </article>
+
+          <article class="proyecto">
+            <!-- Espacio para captura (16:10) -->
+            <img class="captura" src="Imagenes/AjedrezBogota.png" alt = "Descripción">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+              <strong>Captura del proyecto</strong>
+              <small>Horizontal, proporción 16:10</small>
+            </div>
+            <h3>[Nombre del proyecto]</h3>
+            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+          </article>
+
+          <article class="proyecto">
+            <!-- Espacio para captura (16:10) -->
+            <img class="captura" src="Imagenes/AjedrezActualizada.png" alt = "Descripción">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+              <strong>Captura del proyecto</strong>
+              <small>Horizontal, proporción 16:10</small>
+            </div>
+            <h3>[Nombre del proyecto]</h3>
+            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+          </article>
+
+          <article class="proyecto">
+            <!-- Espacio para captura (16:10) -->
+            <img class="captura" src="Imagenes/SimuladorBulkhead.png" alt = "Descripción">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17191D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+              <strong>Captura del proyecto</strong>
+              <small>Horizontal, proporción 16:10</small>
+            </div>
+            <h3>[Nombre del proyecto]</h3>
+            <p>[Qué problema resuelve, con qué tecnologías lo construiste y el enlace al sitio o al repositorio.]</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="seccion-azul">
+      <div class="contenedor contacto">
+        <h2>Hablemos</h2>
+        <div class="datos">
+          <div><small>Correo</small><p class="valor"><a href="mailto:julian.felipe.rojas.almanza@gmail.com">julian.felipe.rojas.almanza@gmail.com</a></p></div>
+          <div><small>Teléfono</small><p class="valor">+57 3172148966</p></div>
+          <div><small>GitHub</small><p class="valor"><a href="https://github.com/julianfeliperojasalmanza-boop">github.com/julianfeliperojasalmanza-boop</a></p></div>
+          <div><small>Ciudad</small><p class="valor">Bogotá, Colombia</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
